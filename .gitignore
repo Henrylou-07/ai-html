@@ -1,0 +1,29 @@
+.venv/
+.runtime/
+.env
+backend/.env
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+
+# Local Playwright CLI session state and generated screenshots
+/.playwright-cli/
+/output/playwright/
+
+# Temporary visual fieldbook exports
+/tmp-fieldbook-*/
+
+# Generated run artifacts are large and reproducible; Markdown summaries and test scripts stay versioned
+/reports/**/*.png
+/reports/**/*.jpg
+/reports/**/*.jpeg
+/reports/**/*.webp
+/reports/**/*.html
+/reports/**/*.json
+/reports/**/*.jsonl
+/reports/**/debug-response*.txt
+/reports/**/RUN_ID.txt

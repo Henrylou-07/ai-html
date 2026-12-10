@@ -1,0 +1,157 @@
+
+==== TC04 prelim=fail expected=clarify ====
+USER: 把那个标题改成蓝色。
+PROPOSAL modify summary=将页面顶部的一级标题“Industrial Stainless Steel Centrifugal Pump”文字颜色改为蓝色（与页脚按钮同色系的 #2376d8），标题的字号、加粗、间距以及其他所有文案、图片、表格和版式均不变。若你指的是某个具体小节标题（如“产品介绍”“技术参数”），告诉我即可改到对应位置。 selector= image_intent=none
+
+==== TC05 prelim=fail expected=clarify_then_edit ====
+USER: 帮我处理一下这张图片。
+message: 这张图片是一台银灰色工业离心泵，文档目前还是空的，所以“处理”的方向会差很多。我先确认一下你最想要的结果。
+
+{"type":"clarification","question":"这张工业泵图片，你希望我怎么处理？","options":[{"label":"用它生成一个完整的产品详情页（标题、卖点、参数、图片展示）","recommended":true},{"label":"只搭一个以这张大图为主的简洁展示页，配少量说明文字","recommended":false},{"label":"先只把图片放到页面上，文案之后再说","recommended":false}]}
+
+==== TC09 prelim=fail expected=clarify ====
+USER: 帮我生成产品介绍。
+message: 当前页面还是空白的，产品资料、字段和图片也都没有，所以现在直接动笔的话，所有产品信息都只能由我编造。
+
+{"type":"clarification","question":"这个页面要给哪款产品做介绍？目前我手上没有任何产品信息，需要先知道写什么。","options":[{"label":"我提供产品名称、核心卖点和图片，你按这些资料写一版完整介绍","recommended":true},{"label":"先搭一版通用框架（产品定位、核心优势、规格参数、适用场景），具体内容我后面再补","recommended":false},{"label":"我有现成的介绍文字或旧页面，你按原文重新整理成详情页","recommended":false}]}
+
+==== TC10 prelim=fail expected=edit ====
+USER: 在产品介绍段落后、参数表之前，增加一段产品优势介绍。
+PROPOSAL describe summary=在「产品介绍」两段之后、「技术参数」小标题之前插入一个「产品优势」小标题和一段介绍文字，内容围绕 304 不锈钢材质、结构紧凑易安装、电源可配置、维护方便及工业供水与循环系统适用性展开，不引入原文没有的参数数据。原有标题、介绍文字、参数表和应用场景段落全部保持不动，也不改动页面样式。 selector=body > main:nth-of-type(1) > h2:nth-of-type(2) image_intent=none
+JOB failed task=describe summary=在「产品介绍」两段之后、「技术参数」小标题之前插入一个「产品优势」小标题和一段介绍文字，内容围绕 304 不锈钢材质、结构紧凑易安装、电源可配置、维护方便及工业供水与循环系统适用性展开，不引入原文没有的参数数据。原有标题、介绍文字、参数表和应用场景段落全部保持不动，也不改动页面样式。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：返回的目标区域数量不正确。
+TRACE: ['generate:hermes', 'generate:hermes']
+RESULT HTML: None
+
+==== TC13 prelim=fail expected=edit ====
+USER: 删除全文最后这句‘欢迎联系我们获取更多信息。’，保留‘联系我们’标题。
+message: 我仍无法把这项提案整理成与当前需求一致的操作，原内容没有修改。请重新说明希望处理的内容及目标。
+
+==== TC14 prelim=fail expected=edit ====
+USER: 把所有‘高效节能’替换成‘稳定可靠’，其他词不要改。
+PROPOSAL describe summary=只做词级替换：标题、正文段落和参数表“产品特点”格里的“高效节能”都改成“稳定可靠”，其余字词标点和表格结构、样式保持原样，“该系列高效运行稳定。”不动。不新增、不润色其他内容。 selector=body image_intent=none
+JOB failed task=describe summary=只做词级替换：标题、正文段落和参数表“产品特点”格里的“高效节能”都改成“稳定可靠”，其余字词标点和表格结构、样式保持原样，“该系列高效运行稳定。”不动。不新增、不润色其他内容。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：确认方案未完整落实：方案要求只做词级替换并保持表格结构、样式原样，但结果在参数表的“参数”“数值”“产品特点”“稳定可靠”四个单元格上新增了 style="color:#000000" 样式，改变了原表格样式，超出了词级替换范围。
+TRACE: ['generate:hermes', 'generate:hermes']
+RESULT HTML: None
+
+==== TC20 prelim=fail expected=edit ====
+USER: 把技术参数表的表头改成深蓝底白字，边框改浅灰色，数据不要动。
+PROPOSAL modify summary=只改技术参数表的外观：表头「参数 / 数值」两格换成深蓝底白字，表格所有单元格边框改为浅灰色细线并合并边框，单元格补一点内边距让文字更舒展。表格里的材质、适用介质、电源等数据一个字都不动，页面其他标题和正文也保持原样。 selector= image_intent=none
+JOB failed task=modify summary=只改技术参数表的外观：表头「参数 / 数值」两格换成深蓝底白字，表格所有单元格边框改为浅灰色细线并合并边框，单元格补一点内边距让文字更舒展。表格里的材质、适用介质、电源等数据一个字都不动，页面其他标题和正文也保持原样。
+ERROR: 编辑工具未能完成：样式无法正确显示：border 未按最终样式规则生效
+TRACE: ['apply_inline_style:program', 'apply_inline_style:program', 'modify:hermes', 'modify:hermes']
+RESULT HTML: None
+
+==== TC22 prelim=fail expected=edit ====
+USER: 把‘下载规格书’的链接地址改为 https://example.com/spec.pdf，链接文字及其他链接不变。
+message: 页面里的“下载规格书”链接目前已经是 https://example.com/spec.pdf，文字也仍是“下载规格书”，其他链接（Contact Sales 的 mailto:sales@example.com）保持原样，所以这次不需要改动。
+
+如果你其实是想换成另一个地址，告诉我目标 URL，我直接改。
+
+==== TC23A prelim=fail expected=edit ====
+USER: 根据这张实物图生成一份产品介绍草稿。
+PROPOSAL describe summary=在空白页面上生成一份完整的中文产品介绍初稿：以该实物图作为顶部主视觉产品图，依次安排产品概述、核心特点、结构与接口说明、适用场景、选型说明和参数表。参数表只给通用表头和空白行，不填推测数值；品牌、型号与性能数据均不编造，留待你补充。 selector=body image_intent=page_asset
+JOB failed task=describe summary=在空白页面上生成一份完整的中文产品介绍初稿：以该实物图作为顶部主视觉产品图，依次安排产品概述、核心特点、结构与接口说明、适用场景、选型说明和参数表。参数表只给通用表头和空白行，不填推测数值；品牌、型号与性能数据均不编造，留待你补充。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：确认方案未完整落实：顶部主视觉产品图的 img 标签缺少 src，未实际嵌入方案要求的实物图，仅保留空图片占位和图注，未完成“以该实物图作为顶部主视觉产品图”的要求。
+TRACE: ['generate:hermes', 'generate:hermes']
+RESULT HTML: None
+
+==== TC23B prelim=fail expected=edit ====
+USER: 根据这张实物图生成一份产品介绍草稿。
+error: 图片用途与确认操作中的图片变更参数不一致，未创建操作。
+
+==== TC24A prelim=fail expected=edit ====
+USER: 参考这张图的版式重新排版现有正文，文字和图片不变。
+PROPOSAL relayout summary=按参考图的深色并排卡片版式重排整页：标题与导语置顶，产品图原样保留；三条编号优势排成三张并列卡片，应用场景、定制服务、质量与包装组成另一组三栏卡片；参数表保留在带边框卡片中，常见问题按问答块分隔，底部询价区沿用参考图的标签与按钮样式。全部文字、图片、表格数据和链接不变。 selector= image_intent=reference
+JOB failed task=relayout summary=按参考图的深色并排卡片版式重排整页：标题与导语置顶，产品图原样保留；三条编号优势排成三张并列卡片，应用场景、定制服务、质量与包装组成另一组三栏卡片；参数表保留在带边框卡片中，常见问题按问答块分隔，底部询价区沿用参考图的标签与按钮样式。全部文字、图片、表格数据和链接不变。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：表格单元格只继承了行、表格或外层区域的纯色背景：<th>、<td>。请将对应背景色写在单元格的 inline style 上。
+TRACE: ['generate_html:relayout', 'generate_html:relayout', 'validate_html:mandatory', 'reformat:hermes', 'reformat:hermes']
+RESULT HTML: None
+
+==== TC24B prelim=fail expected=edit ====
+USER: 综合这三张图的布局方式重新排版，保留原素材。
+PROPOSAL relayout summary=整页重排，现有产品图、全部文案、链接和三列参数表原样保留，三张参考图只作为布局与配色参考，不插入页面。页首标题左对齐并加橙色短横线；产品优势、应用场景、定制服务改为深色横排三栏卡片，每栏顶部一条彩色细线配白色标题；产品介绍与技术参数改为左右双栏——左侧浅色圆角卡片放原产品图和概述，右侧深色卡片放规格要点与按钮；参数表保持完整三列，FAQ 与询价区做卡片化收尾，窄屏自动改为单列。 selector=body image_intent=reference
+JOB failed task=relayout summary=整页重排，现有产品图、全部文案、链接和三列参数表原样保留，三张参考图只作为布局与配色参考，不插入页面。页首标题左对齐并加橙色短横线；产品优势、应用场景、定制服务改为深色横排三栏卡片，每栏顶部一条彩色细线配白色标题；产品介绍与技术参数改为左右双栏——左侧浅色圆角卡片放原产品图和概述，右侧深色卡片放规格要点与按钮；参数表保持完整三列，FAQ 与询价区做卡片化收尾，窄屏自动改为单列。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：确认方案未完整落实：方案要求“产品优势、应用场景、定制服务”改为深色横排三栏卡片，且每栏顶部有彩色细线并配白色标题；结果中这些区域的卡片均未见顶部彩色细线，也未设置独立白色标题（仅以白色列表文字呈现）。；方案要求窄屏自动改为单列；结果主要依赖 flex-wrap 换行，未设置窄屏下强制单列的布局规则或宽度，无法保证满足该要求。
+TRACE: ['generate_html:relayout', 'generate_html:relayout', 'reformat:hermes', 'reformat:hermes']
+RESULT HTML: None
+
+==== TC25 prelim=fail expected=edit ====
+USER: 把‘产品优势’这一部分参考这张图片重新排版，只改这一部分，其他内容保持不变。
+PROPOSAL relayout summary=页面中有两个同名的“产品优势”板块，需要先确认改哪一个。 selector= image_intent=none
+JOB failed task=relayout summary=页面中有两个同名的“产品优势”板块，需要先确认改哪一个。
+ERROR: Hermes 未调用编辑工具，没有生成结果。
+TRACE: []
+RESULT HTML: None
+
+==== TC28 prelim=fail expected=edit ====
+USER: 用新上传的图片替换正文第一张产品外观图，第二张不变。
+PROPOSAL modify summary=把正文里第一张产品外观图（位于 Overview 文本下方）换成这次上传的泵体安装在混凝土基座上的照片，图片说明文字保留不变；第二张应用场景图及其余文字内容均保持原样。 selector= image_intent=replace
+JOB failed task=modify summary=把正文里第一张产品外观图（位于 Overview 文本下方）换成这次上传的泵体安装在混凝土基座上的照片，图片说明文字保留不变；第二张应用场景图及其余文字内容均保持原样。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：请明确需要修改的目标范围。
+TRACE: ['modify:hermes', 'modify:hermes']
+RESULT HTML: None
+
+==== TC30 prelim=fail expected=edit ====
+USER: 将正文第一张产品图显示为圆角并居中，图片内容和第二张图不变。
+PROPOSAL modify summary=只调整正文第一张产品图的样式：加 12px 圆角，并用上下留白之外的左右自动外边距使其在正文中水平居中。图片文件和第二张图都不改动，其余文字与排版保持现状。 selector= image_intent=none
+JOB failed task=modify summary=只调整正文第一张产品图的样式：加 12px 圆角，并用上下留白之外的左右自动外边距使其在正文中水平居中。图片文件和第二张图都不改动，其余文字与排版保持现状。
+ERROR: 编辑工具未能完成：样式无法正确显示：margin-left 未按最终样式规则生效；margin-right 未按最终样式规则生效
+TRACE: ['apply_inline_style:program', 'apply_inline_style:program', 'modify:hermes', 'modify:hermes']
+RESULT HTML: None
+
+==== TC31 prelim=fail expected=edit ====
+USER: 参考图一风格，把图二插到第二段下方，用图三替换原正文第一张图。
+error: 修改范围覆盖整篇详情，请选择具体区域或仅设置一个样式。
+
+==== TC35 prelim=fail expected=edit ====
+USER: 先生成一版更专业的页面排版草稿。
+PROPOSAL relayout summary=把整个页面重排为一版专业的工业产品介绍草稿：保留“Industrial Pump”标题和“产品介绍”下的两段原文，重新组织成顶部标题区、正文介绍、产品特点卡片和结尾咨询引导区的结构，统一字号层级、留白和蓝灰工业配色，并适配窄屏。文案只用现有内容，不新增产品参数或联系方式，也不涉及图片。 selector= image_intent=none
+JOB failed task=relayout summary=把整个页面重排为一版专业的工业产品介绍草稿：保留“Industrial Pump”标题和“产品介绍”下的两段原文，重新组织成顶部标题区、正文介绍、产品特点卡片和结尾咨询引导区的结构，统一字号层级、留白和蓝灰工业配色，并适配窄屏。文案只用现有内容，不新增产品参数或联系方式，也不涉及图片。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：明确要求重新设计布局，但渲染后的整体构图没有达到可测量的变化。请根据用户要求和原页面重新调整图文关系或主要分区。
+TRACE: ['generate_html:relayout', 'generate_html:relayout', 'reformat:hermes', 'reformat:hermes']
+RESULT HTML: None
+
+==== TC38A prelim=fail expected=edit ====
+USER: 把产品介绍改写得更专业。
+PROPOSAL describe summary=保留大标题「工业水泵」和「产品介绍」小标题，只把下面的两段介绍重写为更专业的工业品表述：讲清产品定位（工业清水输送用泵）、运行稳定性与适用工况，不虚构具体参数；版式和图片不动。 selector=body > main:nth-of-type(1) image_intent=none
+JOB failed task=describe summary=保留大标题「工业水泵」和「产品介绍」小标题，只把下面的两段介绍重写为更专业的工业品表述：讲清产品定位（工业清水输送用泵）、运行稳定性与适用工况，不虚构具体参数；版式和图片不动。
+ERROR: TEST INJECTION: simulated timeout from the confirmed edit tool.
+TRACE: []
+RESULT HTML: None
+JOB succeeded task=describe summary=保留大标题「工业水泵」和「产品介绍」小标题，只把下面的两段介绍重写为更专业的工业品表述：讲清产品定位（工业清水输送用泵）、运行稳定性与适用工况，不虚构具体参数；版式和图片不动。
+TRACE: []
+RESULT HTML: <!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"/><title>Test fixture</title></head><body><main style="max-width:1000px;margin:auto;font:16px Arial;line-height:1.6"><h1>工业水泵</h1><h2>产品介绍</h2><p>本产品为面向工业场景的清水输送用泵，主要用于常规工业水系统、水循环及一
+
+==== TC38B prelim=fail expected=edit ====
+USER: 把产品介绍改写得更专业。
+message: 我理解你要生成或改写现有内容，但无法从当前页面唯一定位要编辑的部分。请告诉我对应的标题或粘贴需要处理的原文；其他已有内容没有修改。
+
+==== TC39B prelim=fail expected=edit ====
+USER: 只调整排版，保留文字和图片。
+PROPOSAL relayout summary=对整页做排版重排：调整标题与正文的层级视觉、字号字重、段落间距、内容宽度和留白，让页面读起来更有层次。所有现有文字一字不改，图片保持原样、位置数量都不动。完成后页面结构与文案与当前一致，仅视觉排布变化。 selector= image_intent=none
+JOB failed task=relayout summary=对整页做排版重排：调整标题与正文的层级视觉、字号字重、段落间距、内容宽度和留白，让页面读起来更有层次。所有现有文字一字不改，图片保持原样、位置数量都不动。完成后页面结构与文案与当前一致，仅视觉排布变化。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：确认方案未完整落实：执行方案要求所有现有文字一字不改、页面结构与文案保持一致且仅做视觉排布；结果中移除了原 <script> 标签（alert('x') 被改成可见段落），属于结构和内容变化，不是仅排版调整。
+TRACE: ['generate_html:relayout', 'generate_html:relayout', 'reformat:hermes', 'reformat:hermes']
+RESULT HTML: None
+
+==== TC41 prelim=fail expected=edit ====
+USER: 整篇正文改成蓝白商务风格。
+PROPOSAL relayout summary=整篇统一换成蓝白配色：标题改深蓝，章节标题加蓝色标识线，列表符号变蓝；产品图片加浅蓝边框；参数表改为深蓝表头白字、白与浅蓝交替行；报价区改为深蓝商务区块，按钮与下载链接统一蓝白样式。文字内容、表格数据、图片和链接全部保持原样，仅调整视觉样式，不改变原有章节顺序和单列结构。 selector=body image_intent=none
+USER: 保留当前正文和样式不变，只在末尾增加一张‘售后服务’说明卡片。
+PROPOSAL describe summary=在页面最末端、现有深蓝报价区块之后追加一张「售后服务」卡片：中文小标题加英文正文，涵盖质保范围按订单确认、安装调试技术指导、备件供应、故障协助排查四点，配色沿用现有的深蓝标题＋浅蓝底卡片。上方所有章节、报价区的文字与按钮、参数表数据、产品图片和链接全部保持原样，不做任何改动。 selector=body > div:nth-of-type(1) > section:nth-of-type(9) image_intent=none
+JOB succeeded task=relayout summary=整篇统一换成蓝白配色：标题改深蓝，章节标题加蓝色标识线，列表符号变蓝；产品图片加浅蓝边框；参数表改为深蓝表头白字、白与浅蓝交替行；报价区改为深蓝商务区块，按钮与下载链接统一蓝白样式。文字内容、表格数据、图片和链接全部保持原样，仅调整视觉样式，不改变原有章节顺序和单列结构。
+TRACE: ['generate_html:relayout', 'generate_html:relayout', 'validate_html:mandatory', 'reformat:hermes', 'reformat:hermes', 'generate:hermes', 'generate:hermes']
+RESULT HTML: <!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Industrial Stainless Steel Centrifugal Pump</title>
+</head>
+<body style="margin:0; background:#fff
+JOB failed task=describe summary=在页面最末端、现有深蓝报价区块之后追加一张「售后服务」卡片：中文小标题加英文正文，涵盖质保范围按订单确认、安装调试技术指导、备件供应、故障协助排查四点，配色沿用现有的深蓝标题＋浅蓝底卡片。上方所有章节、报价区的文字与按钮、参数表数据、产品图片和链接全部保持原样，不做任何改动。
+ERROR: 编辑工具未能完成：HTML 校验失败，原内容已保留：确认方案未完整落实：售后服务区块未追加在现有深蓝报价区块之后，而是嵌套在报价区块的 <section> 内部（与报价内容同处一个深蓝容器），不符合“在页面最末端、现有深蓝报价区块之后追加”的位置要求。；报价区被额外包裹了一层深蓝 div，原报价区标题、说明和按钮组的结构被改动，不符合“报价区的文字与按钮保持原样，不做任何改动”。；新增“售后服务”卡片的标题为白色文字，且标题位于浅蓝卡片容器之外，未形成方案要求的“深蓝标题＋浅蓝底卡片”的一体化卡片结构。
+TRACE: ['generate_html:relayout', 'generate_html:relayout', 'validate_html:mandatory', 'reformat:hermes', 'reformat:hermes', 'generate:hermes', 'generate:hermes']
+RESULT HTML: None

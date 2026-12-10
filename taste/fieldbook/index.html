@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Fieldbook UI component library</title>
+<style>
+:root { --canvas:#e6e2d9; --canvas-ink:#68645d; --canvas-ink-strong:#171512; --canvas-panel:rgba(255,253,250,.94); --canvas-line:rgba(42,35,25,.14); }
+:root {
+  --taste-ground:#f5f1ea;
+  --taste-paper:#fffdfa;
+  --taste-ink:#171512;
+  --taste-ink-soft:#746f68;
+  --taste-line:#e0d9d1;
+  --taste-accent:#f96b35;
+  --taste-green:#7a8543;
+  --taste-green-deep:#383c20;
+  --taste-sans: "Arial", "Helvetica Neue", sans-serif;
+  --taste-mono: "Courier New", monospace;
+  --taste-radius: 7px;
+  --taste-ease: cubic-bezier(.2,.7,.2,1);
+}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · FIELDBOOK FARM RECORDS LANDING PAGE
+Input:    Supplied full-page screenshot · design system components extracted from its UI
+Feels:    warm, practical and quietly precise; a field map and paper ledger made digital
+Rules:    3–6 rules that make it this, one line each, with numbers:
+          - Ground #f5f1ea and paper #fffdfa; ink #171512; muted copy #746f68
+          - Orange #f96b35 marks the main action; olive #7a8543 is reserved for land and status
+          - Display ≈80/84 500, tracking ≈−0.05em; body ≈16/24 400, tracking ≈−0.01em
+          - UI pieces use paper surfaces, fine rules and measured colour tokens; no page layout is included
+          - Contour hairlines are 1px warm taupe; panels use 7px corners and a soft, low shadow
+Swaps:    likely geometric web sans → Arial/Helvetica system fallback; font identity is read by eye
+Avoid:    cool white, heavy gradients, oversized rounded cards, decorative icons without a record meaning
+Values:   palette shares measured; type, spacing, radii and unseen states are marked ≈ when estimated
+Values:   palette shares measured; type and spacing values marked ≈ are visual estimates
+-->
+
+
+<!-- Palette: measured shares. -->
+<template id="palette" data-name="Palette · limestone, paper, orange and pasture" data-w="640">
+ <style>
+ :host{display:block;background:var(--taste-paper);color:var(--taste-ink);font:13px/18px var(--taste-sans)}.wrap{padding:26px}.strip{display:flex;height:104px;overflow:hidden;border:1px solid var(--taste-line);border-radius:5px}.strip i:nth-child(1){flex:57.1;background:#f5f1ea}.strip i:nth-child(2){flex:13.8;background:#fffdfa}.strip i:nth-child(3){flex:10.2;background:#f96b35}.strip i:nth-child(4){flex:6.8;background:#383c20}.strip i:nth-child(5){flex:6.8;background:#7a8543}.strip i:nth-child(6){flex:2.7;background:#bab5ac}.strip i:nth-child(7){flex:2.5;background:#e0d9d1}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px;margin-top:20px}.keys i{display:block;width:16px;height:16px;border-radius:3px;margin-bottom:6px;outline:1px solid #17151215}.role{font-size:11px;color:var(--taste-ink-soft)}
+ </style>
+ <div class="wrap"><div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="keys">
+ <div><i style="background:#f5f1ea"></i>#f5f1ea<div class="role">ground · 57.1%</div></div><div><i style="background:#fffdfa"></i>#fffdfa<div class="role">paper · 13.8%</div></div><div><i style="background:#f96b35"></i>#f96b35<div class="role">action · 10.2%</div></div><div><i style="background:#383c20"></i>#383c20<div class="role">deep pasture · 6.8%</div></div>
+ <div><i style="background:#7a8543"></i>#7a8543<div class="role">olive · 6.8%</div></div><div><i style="background:#bab5ac"></i>#bab5ac<div class="role">soft stone · 2.7%</div></div><div><i style="background:#e0d9d1"></i>#e0d9d1<div class="role">rule · 2.5%</div></div></div></div>
+</template>
+
+<!-- Letterforms read by eye; no named face can be confirmed from a raster screenshot. -->
+<template id="fonts" data-name="Fonts · geometric sans with a ledger mono" data-w="560">
+ <style>:host{display:block;background:var(--taste-paper);color:var(--taste-ink);font-family:var(--taste-sans)}.card{padding:24px;display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-items:end}.aa{font-size:104px;line-height:.8;letter-spacing:-.075em;font-weight:500}.set{font-size:13px;line-height:20px;color:var(--taste-ink-soft);overflow-wrap:anywhere}.weights{grid-column:1/-1;margin-top:18px;border-top:1px solid var(--taste-line)}.weights div{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--taste-line);font-size:19px}.weights span{font-size:11px;color:var(--taste-ink-soft)}.name{grid-column:1/-1;font-size:12px;color:var(--taste-ink-soft)}.mono{font-family:var(--taste-mono)}</style>
+ <div class="card"><div class="aa">Aa</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz · 0123456789</div><div class="weights"><div style="font-weight:500;letter-spacing:-.04em">A good record, made in the field <span>500 · display and section heads</span></div><div style="font-weight:400">A good record, made in the field <span>400 · body and controls</span></div><div class="mono">08:15  ·  24 head  <span>mono · time and quantities</span></div></div><div class="name">Geometric humanist sans impression; reconstructed with system sans and mono fallback</div></div>
+</template>
+
+<!-- Type samples at estimated desktop scale. -->
+<template id="type-scale" data-name="Type scale · measured roles, weight, size, line and tracking" data-w="720">
+ <style>:host{display:block;background:var(--taste-paper);color:var(--taste-ink);font-family:var(--taste-sans)}.row{display:grid;grid-template-columns:1fr 210px;align-items:baseline;gap:14px;padding:10px 20px;border-top:1px solid var(--taste-line)}.row:first-child{border-top:0;padding-top:18px}.row:last-child{padding-bottom:18px}.label{font:11px/15px var(--taste-mono);color:var(--taste-ink-soft)}</style>
+ <div class="row"><span style="font:500 80px/84px var(--taste-sans);letter-spacing:-.05em">A good record</span><span class="label">display · 500 · ≈80/84 · ≈−.05em 推断</span></div>
+ <div class="row"><span style="font:500 50px/54px var(--taste-sans);letter-spacing:-.04em">The book</span><span class="label">section · 500 · ≈50/54 · ≈−.04em 推断</span></div>
+ <div class="row"><span style="font:400 20px/26px var(--taste-sans);color:var(--taste-ink-soft)">Ready for an inspection</span><span class="label">subhead · 400 · ≈20/26 · 0em 推断</span></div>
+ <div class="row"><span style="font:400 16px/24px var(--taste-sans)">Every movement, kept close.</span><span class="label">body · 400 · ≈16/24 · ≈−.01em 推断</span></div>
+ <div class="row"><span style="font:400 14px/20px var(--taste-sans)">Flock moved · 24 head</span><span class="label">entry · 400 · ≈14/20 · 0em 推断</span></div>
+ <div class="row"><span style="font:400 12px/17px var(--taste-sans);color:var(--taste-ink-soft)">Upper field · Home paddock</span><span class="label">label · 400 · ≈12/17 · 0em 推断</span></div>
+ <div class="row"><span style="font:400 11px/16px var(--taste-mono);color:var(--taste-ink-soft)">08:15　08 Oct　3.6 ha</span><span class="label">data · 400 · ≈11/16 · ≈.01em 推断</span></div>
+</template>
+
+
+<!-- Supporting interface texture: a calm ledger and fine grid. -->
+<template id="ledger" data-name="Component · ledger table rows and status chips" data-w="700">
+ <style>:host{display:block;background:var(--taste-paper);color:var(--taste-ink);font-family:var(--taste-sans)}.sheet{padding:22px 24px}.head{display:flex;justify-content:space-between;align-items:end;padding-bottom:15px;border-bottom:1px solid #28231e}.head h3{margin:0;font-size:27px;line-height:1;letter-spacing:-.045em;font-weight:500}.head span{font:11px var(--taste-mono);color:var(--taste-ink-soft)}.row{display:grid;grid-template-columns:84px 82px 1fr 66px;gap:8px;align-items:center;padding:13px 0;border-bottom:1px solid var(--taste-line);font-size:13px}.date{font:11px var(--taste-mono);color:var(--taste-ink-soft)}.kind{width:max-content;padding:3px 6px;background:#eee8df;border-radius:3px;font-size:10px}.kind.orange{background:#ffddcc}.entry{font-size:14px}.amount{font:11px var(--taste-mono);text-align:right;color:var(--taste-ink-soft)}.row:last-child{border:0}</style>
+ <div class="sheet"><div class="head"><h3>Today’s entries</h3><span>THU · 08 OCT</span></div><div class="row"><span class="date">08:15</span><span class="kind">● Move</span><span class="entry">Flock to the home paddock</span><span class="amount">24 head</span></div><div class="row"><span class="date">07:10</span><span class="kind orange">◆ Care</span><span class="entry">Wormer recorded for ewe 0417</span><span class="amount">10 ml</span></div><div class="row"><span class="date">06:30</span><span class="kind">▲ Field</span><span class="entry">Long meadow rolled</span><span class="amount">3.6 ha</span></div></div>
+</template>
+
+<!-- A distinctive contour mark, rendered in line rather than used as decoration everywhere. -->
+<template id="contours" data-name="Base styles · limestone paper, contour lines, grid, radius and shadow" data-w="560" data-h="310">
+ <style>:host{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px;background:#fffdfa;color:#171512;font:12px/17px var(--taste-sans)}.material{min-height:250px;border:1px solid #e0d9d1;border-radius:7px;overflow:hidden;background:#f5f1ea}.contour{display:block;width:100%;height:100%}.tokens{display:grid;align-content:start}.item{padding:8px 0;border-bottom:1px solid #e0d9d1}.item b{display:block;font-size:13px}.item span{font-size:10px;color:#746f68}.demo{display:flex;gap:6px;align-items:center;margin-top:10px}.card{width:52px;height:30px;background:#fffdfa;border:1px solid #e0d9d1;border-radius:7px;box-shadow:0 3px 8px #17151216}.radius{width:30px;height:30px;border:1px solid #bab5ac;border-radius:4px;background:#fffdfa}</style>
+ <div class="material"><svg class="contour" viewBox="0 0 260 310" preserveAspectRatio="xMidYMid slice" aria-label="Topographic contour line pattern"><rect width="260" height="310" fill="#f5f1ea"/><g fill="none" stroke="#d6bda5" stroke-width="1"><path d="M-20 40 Q45 4 100 42 T280 34"/><path d="M-20 50 Q45 14 100 52 T280 44"/><path d="M-20 60 Q45 24 100 62 T280 54"/><path d="M-20 70 Q45 34 100 72 T280 64"/><path d="M-20 80 Q45 44 100 82 T280 74"/><path d="M-20 160 Q45 124 100 162 T280 154"/><path d="M-20 170 Q45 134 100 172 T280 164"/><path d="M-20 180 Q45 144 100 182 T280 174"/><path d="M-20 190 Q45 154 100 192 T280 184"/><path d="M-20 200 Q45 164 100 202 T280 194"/><path d="M-20 270 Q45 234 100 272 T280 264"/><path d="M-20 280 Q45 244 100 282 T280 274"/></g></svg></div><div class="tokens"><div class="item"><b>#f5f1ea / #fffdfa</b><span>main ground / paper surface · measured</span></div><div class="item"><b>≈1px warm taupe</b><span>contour and separator line · line color #e0d9d1</span></div><div class="item"><b>≈7px / 4–5px</b><span>panel / control corner radius · estimated from screenshot</span></div><div class="item"><b>1px</b><span>table rules and card outlines</span><div class="demo"><i class="radius"></i><i class="card"></i></div></div><div class="item"><b>none to 0 3px 8px / 9% ink</b><span>cards cast a low, soft shadow · inferred</span></div><div class="item"><b>#14110f</b><span>record header ground · sampled</span></div></div>
+</template>
+
+<template id="navigation" data-name="Component · header navigation and primary action" data-w="700">
+ <style>:host{display:flex;align-items:center;justify-content:space-between;background:#f5f1ea;border-bottom:1px solid #171512;color:#171512;padding:0 20px;height:68px;font:14px/20px var(--taste-sans)}.brand{font-size:20px;font-weight:500;letter-spacing:-.04em}.links{display:flex;gap:20px;align-items:center}.links a{color:inherit;text-decoration:none;border-bottom:1px solid #d1cbc2;padding:4px 0}.price{font-size:12px;color:#746f68}.primary,.secondary{height:40px;padding:0 16px;border-radius:5px;font:500 13px var(--taste-sans);cursor:pointer}.primary{background:#f96b35;border:1px solid #df5d2d;color:#171512;box-shadow:0 1px 2px #17151218}.primary:hover{background:#f45e29}.primary:active{transform:translateY(1px)}.primary:focus-visible,.secondary:focus-visible{outline:2px solid #383c20;outline-offset:2px}.secondary{background:#fffdfa;border:1px solid #e0d9d1;color:#171512}</style>
+ <span class="brand">Field notes</span><nav class="links"><a href="#book">Daily log</a><a href="#day">Schedule</a><a href="#inspection">Compliance</a><a href="#price">Plan</a></nav><span class="price">Single holding</span><button class="primary">Create a record</button>
+</template>
+
+<template id="buttons" data-name="Component · orange primary, paper secondary and selected tabs" data-w="640">
+ <style>:host{display:block;padding:22px;background:#f5f1ea;color:#171512;font:12px/18px var(--taste-sans)}.label{font-size:11px;color:#746f68;margin-bottom:9px}.states{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cell{display:grid;gap:7px;justify-items:start}.btn{height:40px;padding:0 16px;border-radius:5px;font:500 13px var(--taste-sans);cursor:pointer;transition:background 120ms var(--taste-ease),transform 120ms var(--taste-ease)}.primary{background:#f96b35;border:1px solid #df5d2d;color:#171512}.primary:hover,.primary.hover{background:#f45e29}.primary:active,.primary.press{transform:translateY(1px)}.secondary{background:#fffdfa;border:1px solid #e0d9d1;color:#171512}.secondary:hover,.secondary.hover{background:#f4efe6}.btn:focus-visible,.btn.focus{outline:2px solid #383c20;outline-offset:2px}.btn:disabled{background:#ece9e2;border-color:#d8d2c9;color:#969087;cursor:not-allowed}.cap{font-size:10px;color:#746f68}.seg{display:flex;background:#ece8df;border-radius:5px;padding:3px;gap:2px;width:max-content}.tab{border:0;background:transparent;color:#746f68;padding:8px 12px;border-radius:4px;font:12px var(--taste-sans);cursor:pointer}.tab[aria-selected="true"]{background:#f96b35;color:#171512}.tab:focus-visible{outline:2px solid #383c20}.tab:hover:not([aria-selected="true"]){background:#fffdfa}@media(prefers-reduced-motion:reduce){.btn{transition:none}}</style>
+ <div class="label">按钮 · 默认 / 悬停 / 聚焦 / 禁用（未展示状态为推断）</div><div class="states"><div class="cell"><span class="cap">Primary · default</span><button class="btn primary">Create a record</button></div><div class="cell"><span class="cap">hover · inferred</span><button class="btn primary hover">Create a record</button></div><div class="cell"><span class="cap">focus · inferred</span><button class="btn primary focus">Create a record</button></div><div class="cell"><span class="cap">disabled · inferred</span><button class="btn primary" disabled>Create a record</button></div></div><div class="cap" style="margin:18px 0 8px">分段筛选 · selected tab is orange in the screenshot</div><div class="seg" role="tablist"><button class="tab" role="tab" aria-selected="true">All logs</button><button class="tab" role="tab" aria-selected="false">Movements</button><button class="tab" role="tab" aria-selected="false">Medicines</button><button class="tab" role="tab" aria-selected="false">Field work</button></div>
+</template>
+
+<template id="fields" data-name="Component · farm details inputs and focus state" data-w="560">
+ <style>:host{display:block;background:#fffdfa;color:#171512;padding:22px;font:13px/19px var(--taste-sans)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:11px;color:#746f68;margin-bottom:5px}.input{width:100%;height:40px;box-sizing:border-box;border:1px solid #bab5ac;border-radius:4px;background:#fffdfa;color:#171512;padding:0 10px;font:13px var(--taste-sans)}.input::placeholder{color:#99938c}.input:hover{border-color:#8f887f}.input:focus,.input:focus-visible,.focus-sample{outline:none;border-color:#383c20;box-shadow:0 0 0 2px #383c201e}.input:disabled{background:#ece9e2;color:#99938c;cursor:not-allowed}.wide{grid-column:1/-1}.note{font-size:10px;color:#746f68;margin-top:10px}</style>
+ <div class="grid"><div class="field"><label>Farm name</label><input class="input" placeholder="Example Farm"></div><div class="field"><label>Holding number</label><input class="input focus-sample" value="D-1182"></div><div class="field wide"><label>Email address</label><input class="input" type="email" placeholder="name@example.co.uk"></div><div class="field"><label>Disabled · inferred</label><input class="input" value="Unavailable" disabled></div><div class="field"><label>Focus · inferred</label><input class="input" value="Focused field"></div></div><div class="note">截图中可见白底、细灰边和约 40px 输入高度；聚焦与禁用色为推断。</div>
+</template>
+
+<template id="record-card" data-name="Component · field record card with dark time header" data-w="420">
+ <style>:host{display:grid;place-items:center;padding:22px;background:#f5f1ea;color:#171512;font-family:var(--taste-sans)}.card{width:100%;max-width:285px;background:#fffdfa;border:1px solid #d5cfc7;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px #17151218}.top{background:#14110f;color:#fffdfa;padding:12px 14px}.kind{font-size:11px;color:#ff7441}.date{float:right;font:11px var(--taste-mono);color:#c6c0b8}.time{display:block;font-size:34px;line-height:39px;letter-spacing:-.045em;font-weight:500}.grid{display:grid;grid-template-columns:1fr 1fr;background-color:#fffdfa;background-image:linear-gradient(#e5dfd6 1px,transparent 1px),linear-gradient(90deg,#e5dfd6 1px,transparent 1px);background-size:8px 8px}.cell{min-height:49px;padding:7px 10px;border-right:1px solid #bdb7af;border-bottom:1px solid #bdb7af;background:rgba(255,253,250,.78);font-size:13px}.cell:nth-child(even){border-right:0}.cell small{display:block;font-size:10px;color:#746f68;margin-bottom:2px}.bottom{display:grid;grid-template-columns:1fr 1fr;height:38px;align-items:center;text-align:center;font-size:12px}.status{background:#d3edd7;color:#36754b;border-radius:3px;padding:3px 8px}</style>
+ <div class="card"><div class="top"><span class="kind">● Movement</span><span class="date">Thu · 8 Oct</span><strong class="time">08:15</strong></div><div class="grid"><div class="cell"><small>Animals</small>24 ewes</div><div class="cell"><small>Recorded by</small>Farm hand</div><div class="cell"><small>From</small>Upper field</div><div class="cell"><small>To</small>Home paddock</div></div><div class="bottom"><span>‹</span><span class="status">Saved</span></div></div>
+</template>
+
+<template id="timeline" data-name="Component · day timeline rows and event markers" data-w="700">
+ <style>:host{display:block;background:#f5f1ea;color:#171512;padding:20px;font-family:var(--taste-sans)}.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.title b{font-size:18px;font-weight:500;letter-spacing:-.03em}.title span{font:11px var(--taste-mono);color:#746f68}.axis{margin-left:126px;display:flex;justify-content:space-between;border-top:1px solid #8e8982;padding-top:7px;color:#746f68;font:10px var(--taste-mono)}.lane{height:64px;display:grid;grid-template-columns:116px 1fr;align-items:center;border-bottom:1px solid #e0d9d1}.lane-name{font-size:13px}.track{height:100%;position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(14.28% - 1px),#e0d9d1 calc(14.28% - 1px) 14.28%)}.event{position:absolute;top:13px;display:flex;align-items:center;gap:7px}.dot{width:14px;height:14px;border:2px solid #fffdfa;border-radius:50%;background:#171512;box-shadow:0 0 0 1px #d8d2c9}.bubble{padding:6px 8px;background:#fffdfa;border:1px solid #d8d2c9;border-radius:4px;box-shadow:0 2px 4px #17151212;font-size:10px;line-height:14px}.bubble b{display:block;font:10px var(--taste-mono);color:#746f68}.movement{left:22%}.medicine{left:16%}.work{left:11%}.late{left:75%}.late .dot{background:#f96b35}.late .bubble{background:#14110f;color:#fffdfa;border-color:#14110f}</style>
+ <div class="title"><b>Activity through the day</b><span>Farm record · 8 Oct</span></div><div class="axis"><span>05:00</span><span>07:00</span><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div><div class="lane"><span class="lane-name">Movements</span><div class="track"><div class="event movement"><i class="dot"></i><div class="bubble"><b>08:15</b>Flock moved · 24 head</div></div></div></div><div class="lane"><span class="lane-name">Medicines</span><div class="track"><div class="event medicine"><i class="dot"></i><div class="bubble"><b>07:10</b>Dose recorded · 10 ml</div></div></div></div><div class="lane"><span class="lane-name">Field work</span><div class="track"><div class="event work"><i class="dot"></i><div class="bubble"><b>06:30</b>Meadow rolled · 3.6 ha</div></div><div class="event late"><div class="bubble"><b>14:45</b>Top meadow · 4.0 ha</div><i class="dot"></i></div></div></div>
+</template>
+
+<template id="inspection" data-name="Component · medicine entry and inspection report card" data-w="640">
+ <style>:host{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px;background:#f5f1ea;color:#171512;font-family:var(--taste-sans)}.paper{background:#fffdfa;border:1px solid #d8d2c9;box-shadow:0 4px 12px #17151218}.medicine{align-self:center;border-radius:9px;overflow:hidden}.top{background:#14110f;color:#fffdfa;padding:12px}.top small{color:#ff7441;font-size:10px}.top strong{display:block;font-size:31px;line-height:36px;font-weight:500}.fields{display:grid;grid-template-columns:1fr 1fr;background-image:linear-gradient(#e5dfd6 1px,transparent 1px),linear-gradient(90deg,#e5dfd6 1px,transparent 1px);background-size:8px 8px}.fields div{padding:7px 9px;border-bottom:1px solid #bdb7af;border-right:1px solid #bdb7af;background:rgba(255,253,250,.8);font-size:12px}.fields small{display:block;font-size:9px;color:#746f68}.withdraw{margin:8px;padding:4px 7px;border-radius:3px;background:#ffddcc;font:10px var(--taste-mono);width:max-content}.save{display:block;margin:0 8px 8px;width:calc(100% - 16px);height:34px;background:#f96b35;border:0;border-radius:4px;font:500 12px var(--taste-sans)}.report{padding:16px}.report h3{margin:0 0 3px;font-size:16px;font-weight:500}.sub{font-size:9px;color:#746f68;border-bottom:1px solid #171512;padding-bottom:9px}.section{font-size:10px;font-weight:500;margin-top:9px;border-bottom:1px solid #9f9990;padding-bottom:4px}.line{display:flex;justify-content:space-between;border-bottom:1px solid #e0d9d1;padding:5px 0;font-size:9px}.ready{display:inline-block;margin-top:8px;padding:3px 7px;border-radius:3px;background:#d3edd7;color:#36754b;font-size:9px}</style>
+ <div class="paper medicine"><div class="top"><small>◆ Medicine　　Wed · 24 Sep</small><strong>17:05</strong></div><div class="fields"><div><small>Animal</small>Tup 0033</div><div><small>Dose</small>5 ml</div><div><small>Medicine</small>Antibiotic</div><div><small>Batch</small>A7730</div><div><small>Withdrawal</small>28 days</div><div><small>Given by</small>Vet</div></div><div class="withdraw">Review by 22 Nov</div><button class="save">Save record</button></div><div class="paper report"><h3>Farm audit summary</h3><div class="sub">Dairy unit · reference D-1182</div><div class="section">Medicines</div><div class="line"><span>08 Oct · ewe 0417 · 10 ml</span><span>B2241</span></div><div class="line"><span>01 Oct · lambs · 2 ml</span><span>V0918</span></div><div class="section">Movements</div><div class="line"><span>08 Oct · North field → Home paddock</span><span>24</span></div><div class="section">Field work</div><div class="line"><span>08 Oct · Meadow rolled</span><span>3.6 ha</span></div><span class="ready">Ready to review</span></div>
+</template>
+<script>
+taste.setup('buttons',(root)=>{const tabs=[...root.querySelectorAll('.tab')];tabs.forEach(tab=>tab.addEventListener('click',()=>tabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)))))})
+</script>
+</body>
+</html>

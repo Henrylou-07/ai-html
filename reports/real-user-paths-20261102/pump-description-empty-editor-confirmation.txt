@@ -1,0 +1,78 @@
+等待你的确认
+开始生成
+确认后将生成新版本，你仍可一键撤销
+
+u•
+ueeshop.
+独立站管理后台
+AI LAB
+DEMO
+U
+商品管理
+编辑商品
+产品详情
+产品详情
+草稿
+
+让每一份产品详情，都有更好的表达。
+
+刷新页面将重置 Demo
+导出 HTML
+复制 HTML 源码
+预览详情
+详情内容
+PRODUCT DESCRIPTION
+AI 智能编辑
+NEW
+可视化编辑
+HTML 源码
+预览
+撤销
+正文
+H₂
+点击内容即可编辑
+原始内容由你掌控
+0 字符
+|
+版本 2
+AI 智能编辑助手
+qwen3.8-max · 已连接
+先确认，再执行。每一次修改都可撤销。
+查看示例产品资料
+产品名称
+Industrial Centrifugal Pump
+产品类别
+Industrial centrifugal pump
+型号
+CP-750
+材质
+304 stainless steel
+流量
+120 L/min
+最大扬程
+28 m
+电机功率
+750 W
+电压
+220 V / 50 Hz
+产品特点
+High-efficiency motor、Precision-balanced impeller、Mechanical seal
+联系方式
+https://www.ueeshop.com/
+✦ Ueeshop (Super Agent)
+
+当前详情为空。请提供产品资料和生成要求；如需体验示例，也可以明确说“使用示例产品资料”。资料不足时我会先向你询问。
+
+使用示例产品资料，为 Industrial Centrifugal Pump 写一篇完整详细、专业可信的英文 B2B 产品详情。覆盖已提供的型号、材质、流量、扬程、功率、电压和特点，让采购人员容易查阅；不增加资料未提供的性能、应用或认证。
+
+✦ Ueeshop (Super Agent)
+
+根据当前资料组织产品文案，并按信息重点进行排版。
+
+等待你的确认
+开始生成
+确认后将生成新版本，你仍可一键撤销
+确认操作，或输入新要求
+由 Qwen 驱动 · AI 生成内容请检查后使用
+UEESHOP AI STUDIO
+专注内容，让 AI 处理排版。

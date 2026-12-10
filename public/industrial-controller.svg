@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="Industrial servo controller cabinet">
+  <rect width="720" height="420" fill="#f1f3f2"/>
+  <ellipse cx="362" cy="363" rx="232" ry="22" fill="#d8ddda"/>
+  <path d="M220 65h288l36 26v237H220z" fill="#d7ddd9" stroke="#6f7c75" stroke-width="5"/>
+  <path d="M220 65h250v263H220z" fill="#f9faf9" stroke="#6f7c75" stroke-width="5"/>
+  <path d="M470 65l38 26v237h-38z" fill="#bbc5bf" stroke="#6f7c75" stroke-width="4"/>
+  <rect x="252" y="103" width="178" height="82" rx="5" fill="#263b35"/>
+  <rect x="266" y="117" width="93" height="52" rx="2" fill="#9bbcb0"/>
+  <path d="M277 154l20-17 17 9 22-21" fill="none" stroke="#f3f7f4" stroke-width="4"/>
+  <circle cx="394" cy="127" r="9" fill="#5b9a74"/><circle cx="394" cy="157" r="9" fill="#d59a43"/>
+  <rect x="252" y="207" width="178" height="86" rx="4" fill="#e7ebe8" stroke="#8b9790" stroke-width="3"/>
+  <path d="M272 222v54m25-54v54m25-54v54m25-54v54m25-54v54m25-54v54" stroke="#8b9790" stroke-width="5"/>
+  <path d="M508 119v174" stroke="#818e86" stroke-width="4"/>
+  <circle cx="492" cy="205" r="8" fill="#5b9a74"/><circle cx="492" cy="236" r="8" fill="#5b9a74"/><circle cx="492" cy="267" r="8" fill="#c8904d"/>
+  <path d="M256 328v18m190-18v18m-170 0h146" fill="none" stroke="#626f68" stroke-width="6"/>
+  <path d="M246 90h203" stroke="#87938c" stroke-width="3"/>
+</svg>
